@@ -1,0 +1,3 @@
+[group('test')]
+list:
+    gcc -std=c11 -DLIST_TEST -I. list.c valid_int.c -o list_tests && ./list_tests
