@@ -1,0 +1,2 @@
+default:
+  gcc -I. -std=c11 -Wall -Wextra -Werror -pedantic -o main main.c array.c array_ops.c && ./main
