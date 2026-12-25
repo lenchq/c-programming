@@ -1,13 +1,12 @@
-#ifndef _STACK_H_
-#define _STACK_H_
+#ifndef STACK_H
+#define STACK_H
 
-#include <cstdio>
 #include <stdbool.h>
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
+#include "array.h"
 #include "valid_int.h"
-#include "array_int.h"
 
 struct SStack {
   size_t count;

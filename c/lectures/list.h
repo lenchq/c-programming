@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include "valid_int.h"
 
 struct SList {
   int64_t value;

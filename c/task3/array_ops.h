@@ -7,6 +7,8 @@ SArray *foreach (SArray *array, void (*F)(ARRAY_ITEM));
 
 SArray *map_mut(SArray *array, ARRAY_ITEM (*F)(ARRAY_ITEM));
 
+/// Создает новый массив. память результата освобождает вызывающий код через
+/// array_drop.
 SArray *map(SArray *in, ARRAY_ITEM (*F)(ARRAY_ITEM));
 
 ARRAY_ITEM foldl(SArray *array, ARRAY_ITEM acc,

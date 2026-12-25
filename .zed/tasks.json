@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Clang: build and run C file",
+    "command": "mkdir -p .build && clang -std=c17 -Wall -Wextra -Wpedantic -g -O0 \"$ZED_FILE\" -o .build/current-c && ./.build/current-c",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "current",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]

@@ -17,6 +17,12 @@ SArray *map_mut(SArray *array, ARRAY_ITEM (*F)(ARRAY_ITEM)) {
 
 SArray *map(SArray *in, ARRAY_ITEM (*F)(ARRAY_ITEM)) {
   SArray *out = array_new(in->len);
+
+  // если выделение памяти не удалось, выходим
+  if (out == NULL) {
+    return NULL;
+  }
+
   for (size_t i = 0; i < in->len; i++) {
     out->data[i] = F(in->data[i]);
   }

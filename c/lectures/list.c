@@ -7,6 +7,9 @@
 
 struct SList *node_create(int64_t value) {
   struct SList *l = malloc(sizeof(*l));
+  if (l == NULL) {
+    return NULL;
+  }
   l->value = value;
   l->next = NULL;
   return l;
@@ -21,20 +24,29 @@ void list_destroy(struct SList *list) {
 }
 
 void list_add_front(struct SList **list, int64_t value) {
-  struct SList *node = node_create(value);
+  if (list == NULL) {
+    return;
+  }
 
+  struct SList *node = node_create(value);
+  if (node == NULL) {
+    return;
+  }
   node->next = *list;
   *list = node;
 }
 
 struct SList *list_last(struct SList *list) {
-  while (list->next != NULL) {
+  while (list != NULL && list->next != NULL) {
     list = list->next;
   }
   return list;
 }
 
 void list_add_back(struct SList **list, int64_t value) {
+  if (list == NULL) {
+    return;
+  }
   while (*list != NULL) {
     list = &(*list)->next;
   }
